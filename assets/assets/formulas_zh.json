@@ -1,0 +1,98 @@
+[
+  {
+    "title": "超焦距 Hyperfocal Distance",
+    "keywords": ["超焦距", "H", "无限远", "风光"],
+    "formula": "H = f + f² / (N × c)",
+    "body": "超焦距是使无穷远刚好落在可接受清晰范围内的最近对焦距离。对焦在 H 时，清晰范围从 H/2 延伸到无穷远，是风光摄影最大化景深的常用技巧。",
+    "conditions": "薄透镜近似；s 为有限距离时仍可用 H 计算近远界。",
+    "reference": "Wikipedia — 景深"
+  },
+  {
+    "title": "近界与远界（精确式）",
+    "keywords": ["近界", "远界", "Dn", "Df", "清晰范围"],
+    "formula": "Dn = s(H−f)/(H+s−2f)\nDf = s(H−f)/(H−s)  （s < H 时）",
+    "body": "Dn 为最近清晰物距，Df 为最远清晰物距。当对焦距离 s 大于超焦距 H 时，远界 Df 为无穷远。总景深 DOF = Df − Dn。",
+    "conditions": "s > f；s < H 时远界公式有效。",
+    "reference": "PhotoPills / Wikipedia"
+  },
+  {
+    "title": "景深近似式（远距）",
+    "keywords": ["近似", "DOF", "远摄"],
+    "formula": "DOF ≈ 2 × N × c × s² / f²",
+    "body": "当对焦距离 s 远大于焦距 f 时，可用此式快速估算总景深。焦距越长、光圈越大（N 越小）、对焦越近，景深越浅。",
+    "conditions": "s >> f，即 s/f ≥ 10 时误差较小。",
+    "reference": "Luminous Landscape / Lasy 文档"
+  },
+  {
+    "title": "放大率 Magnification",
+    "keywords": ["放大率", "m", "近摄", "微距"],
+    "formula": "m = f / (s − f)",
+    "body": "放大率表示物体在传感器上的成像尺寸与实物之比。同一放大率、同一光圈下，景深相同，与焦距无关（但视角与透视不同）。",
+    "conditions": "薄透镜；s > f。",
+    "reference": "DoF Reference Manual"
+  },
+  {
+    "title": "微距总景深",
+    "keywords": ["微距", "macro", "Lefkowitz", "近摄"],
+    "formula": "DOF = 2 × N × c × (m + 1) / m²",
+    "body": "高放大率时，以放大率为自变量的景深公式比物距公式更准确。微距摄影中景深主要取决于光圈 N 与放大率 m。",
+    "conditions": "m ≥ 0.25 或 s < 3f 时推荐使用；需配合有效光圈。",
+    "reference": "DoF Reference Manual / PhotoPills Macro"
+  },
+  {
+    "title": "有效光圈（近摄）",
+    "keywords": ["有效光圈", "N_eff", "光损", "微距"],
+    "formula": "N_eff = N × (1 + m)",
+    "body": "近距对焦时，镜头延伸导致实际进光量下降，等效于光圈收小约 2 档（1:1 时）。计算微距景深应使用 N_eff 而非标称 N。",
+    "conditions": "对称镜头近似；长焦微距需考虑光瞳放大率修正。",
+    "reference": "PhotoPills Macro Calculator"
+  },
+  {
+    "title": "等效焦距（同景别）",
+    "keywords": ["等效焦距", "裁切", "crop", "视角", "同景别"],
+    "formula": "f_equiv = f_actual × crop_factor\ncrop = 43.27mm / 传感器对角线",
+    "body": "等效焦距将不同画幅的镜头换算到 35mm 全画幅视角，便于比较构图。裁切系数 = 全画幅对角线 / 本传感器对角线。",
+    "conditions": "相同宽高比传感器；同机位拍摄。",
+    "reference": "Photography Life — Equivalence"
+  },
+  {
+    "title": "等效光圈（同景深）",
+    "keywords": ["等效光圈", "景深匹配", "同景别", "画幅"],
+    "formula": "N_equiv = N_actual × crop_factor",
+    "body": "在相同构图、相同对焦距离下，要获得与全画幅相同的景深，较小画幅需使用更大物理光圈（更小 f 数）。例如 APS-C f/2 景深 ≈ 全画幅 f/3。",
+    "conditions": "m < 0.1 且 s/f > 5 时最可靠；极近摄时误差增大。",
+    "reference": "Photography Life / Wikipedia 景深"
+  },
+  {
+    "title": "弥散圆 Circle of Confusion",
+    "keywords": ["CoC", "弥散圆", "模糊圈", "传感器"],
+    "formula": "c ≈ 传感器对角线 / 1500\n（全画幅常用 c = 0.03 mm）",
+    "body": "弥散圆是判定“可接受清晰”的模糊斑直径上限。传感器越大，允许弥散圆越大，同参数下景深越深。",
+    "conditions": "默认按 8×10 英寸放大、25 cm 观看距离推导；可自定义。",
+    "reference": "Wikipedia — Circle of Confusion"
+  },
+  {
+    "title": "同视角同物距下的景深",
+    "keywords": ["Lasy", "视角", "光圈直径", "画幅"],
+    "formula": "Δu ≤ 2εu²tanθ / (D ± 2εu tanθ)",
+    "body": "在视角 θ 与物距 u 相同的情况下，景深仅由光圈直径 D 决定。小画幅相机焦距短，即使 f 数较大，物理光圈仍小，故景深更大。",
+    "conditions": "几何光学推导；θ 为半视角。",
+    "reference": "Lasy 摄影景深计算"
+  },
+  {
+    "title": "公式适用性：对焦距离",
+    "keywords": ["适用", "s/f", "对焦距离", "范围"],
+    "formula": "s/f ≥ 10 → 标准式高精度\n3 ≤ s/f < 10 → 过渡区\ns/f < 3 → 建议微距式",
+    "body": "标准薄透镜近远界公式在对焦距离远大于焦距时最准确。近摄时应切换到以放大率为核心的微距公式。",
+    "conditions": "本应用自动判定并提示。",
+    "reference": "DoF in Depth (Large Format Photography)"
+  },
+  {
+    "title": "公式适用性：放大率",
+    "keywords": ["适用", "放大率", "过渡", "微距"],
+    "formula": "m < 0.05 → 标准式\n0.05 ≤ m < 0.25 → 过渡区\nm ≥ 0.25 → 微距式",
+    "body": "放大率决定应使用哪套景深公式。图表总览中的适用性分区图直观展示当前参数所在区域。",
+    "conditions": "与对焦距离判定联合使用。",
+    "reference": "DoF Reference Manual"
+  }
+]
