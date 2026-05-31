@@ -28,6 +28,7 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+.gh-pages-tmp/
 
 # Symbolication related
 app.*.symbols
